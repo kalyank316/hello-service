@@ -1,1 +1,1 @@
-hello-service v1.0.0
+hello-service v1.0.3 (demo run 3)
