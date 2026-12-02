@@ -164,6 +164,13 @@ jobs:
     if: github.event.action == 'closed'
 
     steps:
+      # Terraform is not preinstalled on ubuntu-latest; install it before
+      # any destroy step runs.
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
       - name: Checkout layer2-app (main)
         uses: actions/checkout@v4
         with:
@@ -211,11 +218,6 @@ jobs:
         with:
           repository: kalyank316/env-manager
           token: ${{ secrets.GH_PAT }}
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: "1.9.8"
 
       - name: Remove MR ${{ github.event.pull_request.number }} from the list
         run: |
